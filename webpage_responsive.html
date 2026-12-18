@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Student Portfolio</title>
+
+    <style>
+      /* GENERAL STYLING */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f7f5;
+        color: #26352f;
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 85%;
+        max-width: 1150px;
+        margin: auto;
+      }
+
+      /* NAVIGATION BAR */
+      header {
+        background-color: #183c32;
+        padding: 20px 0;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        color: white;
+        font-size: 25px;
+        font-weight: bold;
+      }
+
+      .logo span {
+        color: #b8d8bd;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+        font-size: 15px;
+      }
+
+      nav a:hover {
+        color: #59ca6a;
+      }
+
+      /* HERO SECTION */
+      .hero {
+        padding: 85px 0;
+        background: linear-gradient(120deg, #e8f0e9, #f8f7f1);
+      }
+
+      .hero-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+      }
+
+      .hero-text {
+        flex: 1;
+      }
+
+      .hero-text h4 {
+        color: #47745d;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+      }
+
+      .hero-text h1 {
+        font-size: 55px;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+
+      .hero-text h1 span {
+        color: #47745d;
+      }
+
+      .hero-text p {
+        color: #66746c;
+        font-size: 17px;
+        margin-bottom: 30px;
+        max-width: 550px;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: #315d48;
+        color: white;
+        padding: 13px 25px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .btn:hover {
+        background-color: #183c32;
+      }
+
+      .hero-image {
+        flex: 0.8;
+        text-align: center;
+      }
+
+      .hero-image img {
+        width: 310px;
+        height: 360px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 8px solid white;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      /* COMMON SECTION STYLING */
+      section {
+        padding: 75px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 45px;
+      }
+
+      .section-title h2 {
+        font-size: 36px;
+        color: #183c32;
+      }
+
+      .section-title p {
+        color: #718078;
+        margin-top: 8px;
+      }
+
+      /* ABOUT SECTION */
+      .about {
+        background-color: white;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .about-content h3 {
+        font-size: 27px;
+        margin-bottom: 15px;
+      }
+
+      .about-content p {
+        color: #66746c;
+        margin-bottom: 15px;
+      }
+
+      .about-details {
+        background-color: #edf3ed;
+        padding: 30px;
+        border-radius: 10px;
+      }
+
+      .about-details ul {
+        padding-left: 20px;
+      }
+
+      .about-details li {
+        margin-bottom: 12px;
+      }
+
+      /* SKILLS SECTION */
+      .skills {
+        background-color: #edf3ed;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .skill-card {
+        background-color: white;
+        padding: 30px;
+        text-align: center;
+        border-radius: 10px;
+        border: 1px solid #e1e9e1;
+      }
+
+      .skill-card h3 {
+        color: #315d48;
+        margin-bottom: 10px;
+      }
+
+      .skill-card p {
+        color: #718078;
+      }
+
+      /* PROJECTS SECTION */
+      .projects {
+        background-color: white;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      .project-card {
+        background-color: #f7f9f6;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #e5ebe5;
+      }
+
+      .project-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .project-info {
+        padding: 22px;
+      }
+
+      .project-info h3 {
+        color: #315d48;
+        margin-bottom: 10px;
+      }
+
+      .project-info p {
+        color: #718078;
+        font-size: 14px;
+      }
+
+      /* EDUCATION SECTION */
+      .education {
+        background-color: #edf3ed;
+      }
+
+      .education-box {
+        max-width: 750px;
+        margin: auto;
+        background-color: white;
+        padding: 30px;
+        border-left: 5px solid #47745d;
+        border-radius: 6px;
+      }
+
+      .education-box h3 {
+        color: #315d48;
+      }
+
+      .education-box p {
+        color: #718078;
+      }
+
+      /* CONTACT SECTION */
+      .contact {
+        background-color: #183c32;
+        color: white;
+        text-align: center;
+      }
+
+      .contact h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+      }
+
+      .contact p {
+        color: #d2dfd5;
+        margin-bottom: 25px;
+      }
+
+      .contact .btn {
+        background-color: white;
+        color: #183c32;
+      }
+
+      /* FOOTER */
+      footer {
+        background-color: #102b24;
+        color: #d2dfd5;
+        text-align: center;
+        padding: 20px;
+        font-size: 14px;
+      }
+
+      /* RESPONSIVE DESIGN */
+      @media (max-width: 900px) {
+        .hero-text h1 {
+          font-size: 42px;
+        }
+
+        .skills-grid,
+        .project-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          width: 90%;
+        }
+
+        .navbar {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        nav {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 15px;
+        }
+
+        nav a {
+          margin: 0;
+        }
+
+        .hero-content,
+        .about-content {
+          flex-direction: column;
+          display: flex;
+          text-align: center;
+        }
+
+        .hero-text h1 {
+          font-size: 38px;
+        }
+
+        .hero-image img {
+          width: 250px;
+          height: 290px;
+        }
+
+        .skills-grid,
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section-title h2 {
+          font-size: 29px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="container navbar">
+        <div class="logo">My<span>Portfolio.</span></div>
+
+        <nav>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+      <section class="hero" id="home">
+        <div class="container hero-content">
+          <div class="hero-text">
+            <h4>Hello, I'm a Student</h4>
+
+            <h1>Hi, I'm <span>Smriti Mandhana</span></h1>
+
+            <p> id
+              A passionate student, creative thinker and aspiring web developer.
+              I love learning new technologies and transforming ideas into
+              meaningful digital experiences.
+            </p>
+
+            <a href="#projects" class="btn"> Explore My Work </a>
+            <button onclick="window.location.href='
+          </div>
+
+          <div class="hero-image">
+            <img src="girl image.jpg" alt="Student profile portrait" id="myimg" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section class="about" id="about">
+        <div class="container">
+          <div class="section-title">
+            <h2>About Me</h2>
+            <p>Get to know me a little better</p>
+          </div>
+
+          <div class="about-content">
+            <div>
+              <h3>Learning Today, Leading Tomorrow.</h3>
+
+              <p>
+                I am a motivated student who enjoys exploring technology,
+                solving problems and developing creative solutions.
+              </p>
+
+              <p>
+                My goal is to continuously improve my technical and
+                communication skills while working on projects that make a
+                difference.
+              </p>
+            </div>
+
+            <div class="about-details">
+              <h3>Personal Details</h3>
+
+              <ul>
+                <li><strong>Name:</strong>  Smriti Mandhana</li>
+                <li><strong>Course:</strong> Indian Cricketer</li>
+                <li><strong>Board:</strong> BCCI </li>
+                <li><strong>Location:</strong> Mumbai, India</li>
+                <li><strong>Interests:</strong> Roaming different places
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section class="skills" id="skills">
+        <div class="container">
+          <div class="section-title">
+            <h2>My Skills</h2>
+            <p>Things I enjoy learning and working with</p>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-card">
+              <h3>HTML5</h3>
+              <p>Creating meaningful and structured web pages.</p>
+            </div>
+
+            <div class="skill-card">
+              <h3>CSS3</h3>
+              <p>Designing beautiful and attractive websites.</p>
+            </div>
+
+            <div class="skill-card">
+              <h3>Responsive Design</h3>
+              <p>Building layouts for different screen sizes.</p>
+            </div>
+
+            <div class="skill-card">
+              <h3>Communication</h3>
+              <p>Expressing ideas and working with others.</p>
+            </div>
+
+            <div class="skill-card">
+              <h3>Problem Solving</h3>
+              <p>Finding creative solutions to challenges.</p>
+            </div>
+
+            <div class="skill-card">
+              <h3>Creativity</h3>
+              <p>Thinking differently and exploring new ideas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section class="projects" id="projects">
+        <div class="container">
+          <div class="section-title">
+            <h2>My Projects</h2>
+            <p>A few things I have created and explored</p>
+          </div>
+
+          <div class="project-grid">
+            <article class="project-card">
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600"
+                alt="Website project displayed on a screen"
+              />
+
+              <div class="project-info">
+                <h3>Personal Website</h3>
+                <p>
+                  A personal website created using HTML and CSS to showcase my
+                  profile.
+                </p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <img
+                src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600"
+                alt="Mobile application design"
+              />
+
+              <div class="project-info">
+                <h3>App Design Concept</h3>
+                <p>
+                  A creative application interface designed with a focus on
+                  simplicity.
+                </p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600"
+                alt="Team collaborating on a project"
+              />
+
+              <div class="project-info">
+                <h3>College Project</h3>
+                <p>
+                  A collaborative project focused on research, creativity and
+                  teamwork.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION SECTION -->
+      <section class="education" id="education">
+        <div class="container">
+          <div class="section-title">
+            <h2>Education</h2>
+            <p>My academic journey</p>
+          </div>
+
+          <div class="education-box">
+            <h3>Bachelor of Computer Science</h3>
+
+            <p>ABC University | 2024 - 2027</p>
+
+            <p>
+              Learning programming, computer science, web technologies and
+              software development.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section class="contact" id="contact">
+        <div class="container">
+          <h2>Let's Connect!</h2>
+
+          <p>
+            Have an opportunity, idea or project? I would love to hear from you.
+          </p>
+
+          <a href="mailto:shrikantthakare1122@gmail" class="btn"> Contact Me </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2026 Mihika Sharma | Student Portfolio</p>
+
+      <p>Designed with HTML5 and CSS3</p>
+    </footer>
+    <script>
+      document.getElementById("myimg").addEventListener("mouseenter", function () {
+        document.getElementById("myimg").style.borderColor = "green";
+      });
+      document
+      .getElementById("myimg")
+      .addEventListener("mouseleave", function () {
+        document.getElementById("myimg").style.borderColor = "white";
+      });
+
+    </script>
+  </body>
+</html>
+
+__adding information_______
+document.getElementById("myimg").addEventListener("click", function () {
+        document.getElementById("myp1").innerText="my Introduction";
+      });
+      document
+      .getElementById("myimg")
+      .addEventListener("mouseleave", function () {
+        document.getElementById("myimg").style.borderColor = "white";
+      });
+
+    </script>
+  </body>
